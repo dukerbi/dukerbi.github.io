@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>두꺼비샷시수리 | 샷시·중문·터닝도어·전동댐퍼 전문</title>
+  <style>
+    :root {
+      --bg: #eef7ff;
+      --bg-soft: #e0f2fe;
+      --surface: #ffffff;
+      --surface-tint: #f5faff;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-soft: #64748b;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --kakao: #fee500;
+      --kakao-ink: #191919;
+      --accent: #f59e0b;
+      --line: #cfe4f7;
+      --radius: 18px;
+      --shadow: 0 10px 26px rgba(2, 132, 199, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 58px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #38bdf8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .top-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+    }
+
+    @media (min-width: 760px) {
+      .nav-links {
+        display: flex;
+      }
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(165deg, #d7eeff 0%, #eef7ff 55%, #ffffff 100%);
+      padding: 42px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero {
+        padding: 62px 0 68px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.08);
+    }
+
+    .hero h1 {
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: clamp(2rem, 5.2vw, 3.05rem);
+      line-height: 1.22;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--ink-muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-kakao {
+      background: var(--kakao);
+      color: var(--kakao-ink);
+      border: 1px solid #f2d600;
+      box-shadow: 0 6px 16px rgba(254, 229, 0, 0.35);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-visual:active {
+      transform: scale(0.99);
+    }
+
+    .hero-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .hero-visual-body {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5faff 100%);
+    }
+
+    .hero-visual-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .hero-visual-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .tap-pill {
+      flex-shrink: 0;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .band-sky {
+      background: linear-gradient(180deg, #e2f2ff 0%, #eef7ff 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .band-white {
+      background: #ffffff;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+      margin-bottom: 5px;
+    }
+
+    .section-title {
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 7px;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Photo Gallery Strip */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .photo-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .photo-card:hover {
+      border-color: var(--primary);
+    }
+
+    .photo-card:active {
+      transform: scale(0.99);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .photo-card-body {
+      padding: 15px 17px;
+    }
+
+    .photo-card-body h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .photo-card-body p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .tap-hint {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Before & After */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .ba-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ba-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ba-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: var(--line);
+    }
+
+    .ba-shot {
+      position: relative;
+      background: #e2e8f0;
+    }
+
+    .ba-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .ba-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .ba-badge.before {
+      background: rgba(15, 23, 42, 0.78);
+    }
+
+    .ba-badge.after {
+      background: rgba(2, 132, 199, 0.92);
+    }
+
+    .ba-body {
+      padding: 15px 17px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .ba-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .ba-tag {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .ba-body h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .ba-body p {
+      font-size: 0.87rem;
+      color: var(--ink-muted);
+      flex: 1;
+    }
+
+    .ba-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #eef4fa;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .ba-actions a,
+    .ba-actions button {
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 0;
+    }
+
+    .ba-actions .ba-blog {
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    /* Contact Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 20px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal-sub {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .modal-close {
+      border: none;
+      background: #f1f5f9;
+      color: var(--ink-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: none;
+    }
+
+    .modal-note.show {
+      display: block;
+    }
+
+    /* Problem Grid */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .problem-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .problem-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .problem-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .problem-card:hover {
+      border-color: var(--primary);
+    }
+
+    .problem-card:active {
+      transform: scale(0.99);
+    }
+
+    .problem-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .problem-card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .problem-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Services */
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .service-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .service-card:hover {
+      border-color: var(--primary);
+    }
+
+    .service-card:active {
+      transform: scale(0.99);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .service-call-mini {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .service-card ul {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .service-card li::before {
+      content: "• ";
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Promise Band */
+    .promise-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .promise-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .promise-item {
+      display: block;
+      background: linear-gradient(180deg, #ffffff 0%, #f2f9ff 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .promise-item:hover {
+      border-color: var(--primary);
+    }
+
+    .promise-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .promise-item h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .promise-item p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Cases */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .case-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--primary);
+    }
+
+    .case-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .case-area {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .case-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .case-arrow {
+      color: var(--primary);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .cases-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Areas & CTA */
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .area-pill {
+      display: inline-block;
+      background: var(--surface-tint);
+      border: 1px solid var(--line);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .cta-box {
+        grid-template-columns: 1.3fr 0.9fr;
+        padding: 36px 34px;
+      }
+    }
+
+    .cta-phone {
+      display: inline-block;
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: clamp(1.8rem, 4.2vw, 2.4rem);
+      color: var(--primary);
+      letter-spacing: 0.01em;
+      margin: 4px 0 8px;
+    }
+
+    .cta-actions {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: #dff0ff;
+      color: var(--ink-muted);
+      padding: 28px 0 34px;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer-title {
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* Mobile Bottom Bar */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    .mobile-bar .btn {
+      padding: 12px 10px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+          </svg>
+        </span>
+        두꺼비샷시수리
+      </a>
+      <nav class="nav-links">
+        <a href="#before-after">비포·애프터</a>
+        <a href="#problems">수리 증상</a>
+        <a href="#services">전문 분야</a>
+        <a href="#cases">시공 사례</a>
+        <a href="#contact">출장·문의</a>
+      </nav>
+      <a href="#contact" class="top-call" data-open-contact="두꺼비샷시수리 상담">📞 · 💬 상담문의</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">샷시수리 · 전동댐퍼 · 폴딩도어 전문 집수리</div>
+          <h1>고장 난 샷시와 중문,<br /><span>새로 바꾸기 전에</span> 먼저 고칩니다</h1>
+          <p>
+            처진 거실 샷시문부터 3연동 중문, 터닝도어 손잡이, 방충망, 전동댐퍼·폴딩도어 설치까지.
+            불필요한 전체 교체 없이 원인을 정확히 찾아 꼼꼼하게 수리해 드립니다.
+          </p>
+          <div class="hero-actions">
+            <a href="tel:01022648069" class="btn btn-primary">📞 010-2264-8069 전화 상담</a>
+            <a href="https://open.kakao.com/o/seEPhi1i" target="_blank" rel="noopener" class="btn btn-kakao">💬 카카오톡 상담</a>
+            <a href="https://m.blog.naver.com/8069jini" target="_blank" rel="noopener" class="btn btn-outline">실제 시공 후기 ↗</a>
+          </div>
+        </div>
+
+        <a href="#contact" class="hero-visual" data-open-contact="출장 지역·수리 상담">
+          <img src="hero-sash.jpg" alt="깔끔하게 수리된 거실 발코니 샷시 창호" class="hero-photo" />
+          <div class="hero-visual-body">
+            <div>
+              <div class="hero-visual-title">충남 · 경기남부 · 전라도권 출장 수리</div>
+              <div class="hero-visual-sub">천안 · 아산 · 안성 · 세종 · 당진 · 홍성 · 보령 · 전북 · 전남</div>
+            </div>
+            <span class="tap-pill">전화 · 카톡 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="before-after">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">실제 블로그 현장 사진</div>
+          <h2 class="section-title">수리 전·후(비포 · 애프터)를 직접 확인하세요</h2>
+          <p class="section-desc">두꺼비샷시수리 네이버 블로그에 올라온 실제 현장 작업 사진입니다.</p>
+        </div>
+
+        <div class="ba-grid">
+          <article class="ba-card">
+            <div class="ba-pair">
+              <div class="ba-shot">
+                <span class="ba-badge before">수리 전</span>
+                <img src="ba-shower-before.jpg" alt="떨어진 샤워부스 유리문 수리 전" />
+              </div>
+              <div class="ba-shot">
+                <span class="ba-badge after">수리 후</span>
+                <img src="ba-shower-after.jpg" alt="상단 지지대 보강 및 재고정 완료된 샤워부스 유리문" />
+              </div>
+            </div>
+            <div class="ba-body">
+              <div class="ba-meta"><span class="ba-tag">천안 현장</span><span>2026.12.10</span></div>
+              <h3>떨어진 샤워부스 유리문 안전 수리</h3>
+              <p>유리문 이탈로 위험했던 욕실 문을 안전하게 재고정하고 상단 지지대까지 튼튼하게 맞췄습니다.</p>
+              <div class="ba-actions">
+                <button type="button" data-open-contact="샤워부스 유리문 수리">📞·💬 이 증상 문의하기</button>
+                <a class="ba-blog" href="https://m.blog.naver.com/8069jini/224512185178?referrerCode=1" target="_blank" rel="noopener">블로그 보기 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ba-card">
+            <div class="ba-pair">
+              <div class="ba-shot">
+                <span class="ba-badge before">수리 전</span>
+                <img src="ba-handle-before.jpg" alt="고장 나 처진 터닝도어 손잡이 수리 전" />
+              </div>
+              <div class="ba-shot">
+                <span class="ba-badge after">수리 후</span>
+                <img src="ba-handle-after.jpg" alt="새 부품으로 교체 완료된 터닝도어 손잡이" />
+              </div>
+            </div>
+            <div class="ba-body">
+              <div class="ba-meta"><span class="ba-tag">아산 현장</span><span>2026.12.03</span></div>
+              <h3>고장 난 터닝도어 손잡이 교체</h3>
+              <p>헛돌고 처져서 문이 열리지 않던 손잡이를 새 부품으로 교체해 잠금까지 정상 복구했습니다.</p>
+              <div class="ba-actions">
+                <button type="button" data-open-contact="터닝도어 손잡이 교체">📞·💬 이 증상 문의하기</button>
+                <a class="ba-blog" href="https://m.blog.naver.com/8069jini/224503678743?referrerCode=1" target="_blank" rel="noopener">블로그 보기 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ba-card">
+            <div class="ba-pair">
+              <div class="ba-shot">
+                <span class="ba-badge before">수리 전</span>
+                <img src="ba-door-before.jpg" alt="연동 불량 3연동 중문 수리 전" />
+              </div>
+              <div class="ba-shot">
+                <span class="ba-badge after">작업 중·후</span>
+                <img src="ba-door-after.jpg" alt="3연동 중문 내부 벨트·레일 정비" />
+              </div>
+            </div>
+            <div class="ba-body">
+              <div class="ba-meta"><span class="ba-tag">당진 현장</span><span>2026.12.09</span></div>
+              <h3>와이어 끊어진 3연동 중문 수리</h3>
+              <p>문짝이 따로 놀던 3연동 중문의 내부 와이어·레일을 정밀 점검하고 연동을 맞춰드렸습니다.</p>
+              <div class="ba-actions">
+                <button type="button" data-open-contact="3연동 중문 수리">📞·💬 이 증상 문의하기</button>
+                <a class="ba-blog" href="https://m.blog.naver.com/8069jini/224510814721?referrerCode=1" target="_blank" rel="noopener">블로그 보기 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">주요 시공 · 수리 안내</div>
+          <h2 class="section-title">전화도, 카톡도 편하신 쪽으로 문의하세요</h2>
+          <p class="section-desc">카드를 누르시면 전화 연결 또는 카카오톡 상담 중 원하시는 방법을 고르실 수 있습니다.</p>
+        </div>
+
+        <div class="photo-grid">
+          <a href="#contact" class="photo-card" data-open-contact="거실 · 베란다 샷시 수리">
+            <img src="hero-sash.jpg" alt="거실 미닫이 샷시문 수리" />
+            <div class="photo-card-body">
+              <h3>거실 · 베란다 샷시 수리</h3>
+              <p>처짐·흔들림·외풍 소음을 원인 파악 후 깔끔하게 바로잡습니다.</p>
+              <span class="tap-hint">📞·💬 전화 / 카톡 문의하기 →</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="photo-card" data-open-contact="3연동 중문 · 터닝도어 수리">
+            <img src="door-3panel.jpg" alt="현관 3연동 중문 수리" />
+            <div class="photo-card-body">
+              <h3>3연동 중문 · 터닝도어</h3>
+              <p>와이어 끊어짐, 호차(바퀴) 마모, 손잡이 고장을 부품 교체로 해결합니다.</p>
+              <span class="tap-hint">📞·💬 전화 / 카톡 문의하기 →</span>
+            </div>
+          </a>
+
+          <a href="#contact" class="photo-card" data-open-contact="손잡이 · 방충망 · 전동댐퍼">
+            <img src="repair-work.jpg" alt="창문 손잡이 및 부속 정밀 수리" />
+            <div class="photo-card-body">
+              <h3>손잡이 · 방충망 · 전동댐퍼</h3>
+              <p>창문 부속 교체부터 방충망, 샤워부스 유리문, 전동댐퍼·폴딩도어까지.</p>
+              <span class="tap-hint">📞·💬 전화 / 카톡 문의하기 →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="problems" class="band-sky">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">이런 증상 있으신가요?</div>
+          <h2 class="section-title">참고 쓰다 보면 부품이 더 망가집니다</h2>
+          <p class="section-desc">해당되는 증상을 누르시면 전화 또는 카카오톡 상담을 선택하실 수 있습니다.</p>
+        </div>
+
+        <div class="problem-grid">
+          <a href="#contact" class="problem-card" data-open-contact="샷시문 처짐·흔들림">
+            <div class="problem-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <path d="M12 4v16"/>
+              </svg>
+            </div>
+            <h3>샷시문 처짐 · 흔들림</h3>
+            <p>거실 샷시나 알루미늄 창문이 아래로 내려앉아 뻑뻑하거나 좌우로 심하게 흔들릴 때</p>
+            <span class="tap-hint">📞·💬 상담하기 →</span>
+          </a>
+
+          <a href="#contact" class="problem-card" data-open-contact="3연동 중문 연동 불량">
+            <div class="problem-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12h18"/>
+                <path d="M8 7l-5 5 5 5"/>
+                <path d="M16 7l5 5-5 5"/>
+              </svg>
+            </div>
+            <h3>3연동 중문 연동 불량</h3>
+            <p>와이어가 끊어지거나 바퀴(호차)가 마모돼 문짝이 따로 놀고 힘을 줘야 열릴 때</p>
+            <span class="tap-hint">📞·💬 상담하기 →</span>
+          </a>
+
+          <a href="#contact" class="problem-card" data-open-contact="손잡이 헛돌음·잠금 고장">
+            <div class="problem-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/>
+                <path d="M4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06"/>
+              </svg>
+            </div>
+            <h3>손잡이 헛돌음 · 잠금 고장</h3>
+            <p>베란다 터닝도어나 창문 손잡이가 헛돌고 문이 제대로 잠기거나 열리지 않을 때</p>
+            <span class="tap-hint">📞·💬 상담하기 →</span>
+          </a>
+
+          <a href="#contact" class="problem-card" data-open-contact="방충망 손상·유리문 이탈">
+            <div class="problem-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>방충망 손상 · 유리문 이탈</h3>
+            <p>방충망이 찢어지거나 틀이 휘어 벌레가 들어오고, 욕실 샤워부스 유리문이 떨어졌을 때</p>
+            <span class="tap-hint">📞·💬 상담하기 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">전문 시공 안내</div>
+          <h2 class="section-title">창호 수리부터 설치까지 한 곳에서</h2>
+          <p class="section-desc">원하시는 항목을 누르시면 전화 또는 카카오톡 상담으로 연결됩니다.</p>
+        </div>
+
+        <div class="service-grid">
+          <a href="#contact" class="service-card" data-open-contact="샷시문 · 창문 수리">
+            <div class="service-top">
+              <span class="service-tag">창호 · 샷시</span>
+              <span class="service-call-mini">📞·💬 문의하기</span>
+            </div>
+            <h3>샷시문 · 창문 수리</h3>
+            <ul>
+              <li>거실 미닫이 샷시문 처짐·흔들림 수리</li>
+              <li>노후 알루미늄 샷시문 수평·부속 보수</li>
+              <li>창문 손잡이 및 잠금장치 교체</li>
+            </ul>
+          </a>
+
+          <a href="#contact" class="service-card" data-open-contact="3연동 중문 · 터닝도어">
+            <div class="service-top">
+              <span class="service-tag">현관 · 베란다</span>
+              <span class="service-call-mini">📞·💬 문의하기</span>
+            </div>
+            <h3>3연동 중문 · 터닝도어</h3>
+            <ul>
+              <li>3연동 중문 와이어 끊어짐 교체</li>
+              <li>중문 하부 바퀴(호차)·가이드 수리</li>
+              <li>터닝도어 손잡이 및 잠금 부속 교체</li>
+            </ul>
+          </a>
+
+          <a href="#contact" class="service-card" data-open-contact="방충망 · 샤워부스 수리">
+            <div class="service-top">
+              <span class="service-tag">방충망 · 욕실</span>
+              <span class="service-call-mini">📞·💬 문의하기</span>
+            </div>
+            <h3>방충망 · 샤워부스 수리</h3>
+            <ul>
+              <li>노후·훼손된 방충망 새 망 교체</li>
+              <li>망가진 방충망 샷시틀 보수 및 고정</li>
+              <li>욕실 샤워부스 유리문 안전 수리</li>
+            </ul>
+          </a>
+
+          <a href="#contact" class="service-card" data-open-contact="전동댐퍼 설치">
+            <div class="service-top">
+              <span class="service-tag">설치 전문</span>
+              <span class="service-call-mini">📞·💬 문의하기</span>
+            </div>
+            <h3>전동댐퍼 설치</h3>
+            <ul>
+              <li>주방 후드·욕실 냄새 및 외풍 역류 차단</li>
+              <li>현장 배관 규격에 맞춘 깔끔한 설치</li>
+            </ul>
+          </a>
+
+          <a href="#contact" class="service-card" data-open-contact="폴딩도어 설치">
+            <div class="service-top">
+              <span class="service-tag">공간 확장</span>
+              <span class="service-call-mini">📞·💬 문의하기</span>
+            </div>
+            <h3>폴딩도어 설치</h3>
+            <ul>
+              <li>거실·베란다·상가 공간 개방감 확보</li>
+              <li>구동 안정성과 단열을 고려한 시공</li>
+            </ul>
+          </a>
+
+          <a href="#contact" class="service-card" data-open-contact="기타 집수리 상담">
+            <div class="service-top">
+              <span class="service-tag">현장 상담</span>
+              <span class="service-call-mini">📞·💬 문의하기</span>
+            </div>
+            <h3>기타 집수리 상담</h3>
+            <ul>
+              <li>고장 증상 사진이나 내용을 보내주시면</li>
+              <li>방문 가능 일정과 수리 방향 바로 안내</li>
+            </ul>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">두꺼비샷시수리의 원칙</div>
+          <h2 class="section-title">고칠 수 있는 건 고쳐서 오래 쓰시게</h2>
+          <p class="section-desc">실제 현장에서 꼼꼼하게 점검하고, 작업 과정을 투명하게 기록합니다.</p>
+        </div>
+
+        <div class="promise-grid">
+          <a href="tel:01022648069" class="promise-item">
+            <div class="promise-num">01 · 정확한 원인 파악</div>
+            <h3>필요한 부속만 교체</h3>
+            <p>창문이나 중문 전체를 갈지 않아도 되는 경우, 고장 난 호차·와이어·손잡이만 정확히 교체합니다.</p>
+          </a>
+          <a href="tel:01022648069" class="promise-item">
+            <div class="promise-num">02 · 꼼꼼한 현장 시공</div>
+            <h3>안전과 작동감까지 확인</h3>
+            <p>수리 후 문짝 수평과 잠금장치, 부드러운 개폐 작동까지 현장에서 직접 확인해 드립니다.</p>
+          </a>
+          <a href="tel:01022648069" class="promise-item">
+            <div class="promise-num">03 · 검증된 시공 기록</div>
+            <h3>블로그에 매 현장 공개</h3>
+            <p>천안·아산·세종·당진·안성·전라도권 등 실제 방문 시공 과정을 블로그에서 바로 확인하실 수 있습니다.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">최근 실제 시공 사례</div>
+          <h2 class="section-title">블로그에서 확인하실 수 있는 현장들</h2>
+          <p class="section-desc">누르면 두꺼비샷시수리 네이버 블로그로 이동해 실제 사진과 작업 과정을 보실 수 있습니다.</p>
+        </div>
+
+        <div class="case-grid">
+          <a class="case-card" href="https://m.blog.naver.com/8069jini/224512185178?referrerCode=1" target="_blank" rel="noopener">
+            <div>
+              <div class="case-meta"><span class="case-area">천안</span><span>2026.12.10</span></div>
+              <div class="case-title">떨어진 욕실 샤워부스 유리문 안전 수리</div>
+            </div>
+            <span class="case-arrow">↗</span>
+          </a>
+
+          <a class="case-card" href="https://m.blog.naver.com/8069jini/224510814721?referrerCode=1" target="_blank" rel="noopener">
+            <div>
+              <div class="case-meta"><span class="case-area">당진</span><span>2026.12.09</span></div>
+              <div class="case-title">와이어 끊어진 3연동 중문 수리</div>
+            </div>
+            <span class="case-arrow">↗</span>
+          </a>
+
+          <a class="case-card" href="https://m.blog.naver.com/8069jini/224509498637?referrerCode=1" target="_blank" rel="noopener">
+            <div>
+              <div class="case-meta"><span class="case-area">세종</span><span>2026.12.08</span></div>
+              <div class="case-title">터닝도어 손잡이 고장 교체 작업</div>
+            </div>
+            <span class="case-arrow">↗</span>
+          </a>
+
+          <a class="case-card" href="https://m.blog.naver.com/8069jini/224506785160?referrerCode=1" target="_blank" rel="noopener">
+            <div>
+              <div class="case-meta"><span class="case-area">보령</span><span>2026.12.06</span></div>
+              <div class="case-title">오래된 방충망 새 망 전체 교체</div>
+            </div>
+            <span class="case-arrow">↗</span>
+          </a>
+
+          <a class="case-card" href="https://m.blog.naver.com/8069jini/224500823922?referrerCode=1" target="_blank" rel="noopener">
+            <div>
+              <div class="case-meta"><span class="case-area">아산</span><span>2026.12.01</span></div>
+              <div class="case-title">거실 샷시문 내려앉음 · 흔들림 해결</div>
+            </div>
+            <span class="case-arrow">↗</span>
+          </a>
+
+          <a class="case-card" href="https://m.blog.naver.com/8069jini/224494668702?referrerCode=1" target="_blank" rel="noopener">
+            <div>
+              <div class="case-meta"><span class="case-area">안성</span><span>2026.11.25</span></div>
+              <div class="case-title">낡은 알루미늄 샷시문 처짐 · 흔들림 수리</div>
+            </div>
+            <span class="case-arrow">↗</span>
+          </a>
+        </div>
+
+        <div class="cases-footer">
+          <a href="https://m.blog.naver.com/8069jini" target="_blank" rel="noopener" class="btn btn-outline">
+            네이버 블로그에서 전체 시공 사례 보기 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band-sky">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <div class="section-eyebrow">출장 · 견적 문의</div>
+            <h2 class="section-title">증상만 편하게 말씀해 주세요</h2>
+            <a href="tel:01022648069" class="cta-phone">010-2264-8069</a>
+            <p class="section-desc">
+              고장 난 부분과 계신 지역을 알려주시면 수리 가능 여부와 방문 일정을 안내해 드립니다.
+            </p>
+            <div class="area-pills">
+              <a href="tel:01022648069" class="area-pill">천안</a>
+              <a href="tel:01022648069" class="area-pill">아산</a>
+              <a href="tel:01022648069" class="area-pill">안성</a>
+              <a href="tel:01022648069" class="area-pill">세종</a>
+              <a href="tel:01022648069" class="area-pill">당진</a>
+              <a href="tel:01022648069" class="area-pill">홍성</a>
+              <a href="tel:01022648069" class="area-pill">보령</a>
+              <a href="tel:01022648069" class="area-pill">전라도권(전북·전남)</a>
+              <a href="tel:01022648069" class="area-pill">충남·경기남부</a>
+            </div>
+          </div>
+
+          <div class="cta-actions">
+            <a href="tel:01022648069" class="btn btn-primary">📞 지금 전화 걸기</a>
+            <a href="https://open.kakao.com/o/seEPhi1i" target="_blank" rel="noopener" class="btn btn-kakao">💬 카카오톡으로 상담하기</a>
+            <a href="https://m.blog.naver.com/8069jini" target="_blank" rel="noopener" class="btn btn-outline">📝 두꺼비샷시 블로그 보기 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-title">두꺼비샷시수리</div>
+      <div>샷시수리 · 전동댐퍼설치 · 폴딩도어설치 전문 집수리</div>
+      <div><a href="tel:01022648069">문의전화: 010-2264-8069</a> · <a href="https://open.kakao.com/o/seEPhi1i" target="_blank" rel="noopener">카톡 오픈채팅 상담</a> · <a href="https://m.blog.naver.com/8069jini" target="_blank" rel="noopener">블로그: m.blog.naver.com/8069jini</a></div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:01022648069" class="btn btn-primary">📞 전화 상담</a>
+    <a href="https://open.kakao.com/o/seEPhi1i" target="_blank" rel="noopener" class="btn btn-kakao">💬 카톡 상담</a>
+  </div>
+
+  <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="modalTitle">두꺼비샷시수리 상담</div>
+          <div class="modal-sub" id="modalSub">편하신 상담 방법을 선택해 주세요.</div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+      </div>
+      <a href="tel:01022648069" class="btn btn-primary">📞 010-2264-8069 전화 바로 걸기</a>
+      <a href="https://open.kakao.com/o/seEPhi1i" target="_blank" rel="noopener" class="btn btn-kakao">💬 카카오톡으로 상담하기</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById("contactModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalSub = document.getElementById("modalSub");
+      var modalClose = document.getElementById("modalClose");
+
+      function openModal(topic) {
+        modalTitle.textContent = topic ? topic + " 문의" : "두꺼비샷시수리 상담";
+        modalSub.textContent = "전화 또는 카카오톡 중 편하신 방법으로 연결해 드립니다.";
+        modal.classList.add("open");
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+
+      document.querySelectorAll("[data-open-contact]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          openModal(el.getAttribute("data-open-contact"));
+        });
+      });
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+    })();
+  </script>
+
+</body>
+</html>
