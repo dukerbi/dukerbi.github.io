@@ -395,19 +395,20 @@
     .ba-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
+      gap: 20px;
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .ba-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
       }
     }
 
     .ba-card {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
@@ -415,41 +416,145 @@
     }
 
     .ba-pair {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: var(--line);
+      gap: 4px;
+      background: #ffffff;
+      padding: 4px 4px 0;
+    }
+
+    .ba-arrow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+      z-index: 2;
+      pointer-events: none;
     }
 
     .ba-shot {
       position: relative;
       background: #e2e8f0;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
     }
 
     .ba-shot img {
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+
+    @media (max-width: 520px) {
+      .ba-shot img {
+        aspect-ratio: 1 / 1.05;
+      }
+    }
+
+    .ba-shot:hover img {
+      transform: scale(1.03);
     }
 
     .ba-badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      font-size: 0.72rem;
+      top: 10px;
+      left: 10px;
+      font-size: 0.78rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
       color: #fff;
       letter-spacing: -0.01em;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
     }
 
     .ba-badge.before {
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.86);
     }
 
     .ba-badge.after {
-      background: rgba(2, 132, 199, 0.92);
+      background: #0284c7;
+    }
+
+    .ba-zoom-hint {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.62);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 760px;
+      width: 100%;
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+    }
+
+    .lightbox img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #0f172a;
+    }
+
+    .lightbox-cap {
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -12px;
+      right: -4px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
     }
 
     .ba-body {
@@ -975,7 +1080,7 @@
           <div class="hero-badge">샷시수리 · 전동댐퍼 · 폴딩도어 전문 집수리</div>
           <h1>고장 난 샷시와 중문,<br /><span>새로 바꾸기 전에</span> 먼저 고칩니다</h1>
           <p>
-            처진 거실 샷시문부터 3연동 중문, 터닝도어 손잡이, 방충망, 전동댐퍼·폴딩도어 설치까지.
+            처진 거실 샷시문부터 3연동 중문, 터닝도어 손잡이, 강화도어 힌지, 방충망, 전동댐퍼·폴딩도어 설치까지.
             불필요한 전체 교체 없이 원인을 정확히 찾아 꼼꼼하게 수리해 드립니다.
           </p>
           <div class="hero-actions">
@@ -1003,19 +1108,22 @@
         <div class="section-head">
           <div class="section-eyebrow">실제 블로그 현장 사진</div>
           <h2 class="section-title">수리 전·후(비포 · 애프터)를 직접 확인하세요</h2>
-          <p class="section-desc">두꺼비샷시수리 네이버 블로그에 올라온 실제 현장 작업 사진입니다.</p>
+          <p class="section-desc">사진을 누르시면 크게 확대해서 보실 수 있습니다. 실제 현장 작업은 블로그에서 계속 업데이트됩니다.</p>
         </div>
 
         <div class="ba-grid">
           <article class="ba-card">
             <div class="ba-pair">
-              <div class="ba-shot">
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-shot" data-zoom="ba-shower-before.jpg" data-zoom-cap="천안 샤워부스 유리문 · 수리 전">
                 <span class="ba-badge before">수리 전</span>
                 <img src="ba-shower-before.jpg" alt="떨어진 샤워부스 유리문 수리 전" />
+                <span class="ba-zoom-hint">🔍 확대</span>
               </div>
-              <div class="ba-shot">
+              <div class="ba-shot" data-zoom="ba-shower-after.jpg" data-zoom-cap="천안 샤워부스 유리문 · 수리 후">
                 <span class="ba-badge after">수리 후</span>
                 <img src="ba-shower-after.jpg" alt="상단 지지대 보강 및 재고정 완료된 샤워부스 유리문" />
+                <span class="ba-zoom-hint">🔍 확대</span>
               </div>
             </div>
             <div class="ba-body">
@@ -1031,13 +1139,16 @@
 
           <article class="ba-card">
             <div class="ba-pair">
-              <div class="ba-shot">
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-shot" data-zoom="ba-handle-before.jpg" data-zoom-cap="아산 터닝도어 손잡이 · 수리 전">
                 <span class="ba-badge before">수리 전</span>
                 <img src="ba-handle-before.jpg" alt="고장 나 처진 터닝도어 손잡이 수리 전" />
+                <span class="ba-zoom-hint">🔍 확대</span>
               </div>
-              <div class="ba-shot">
+              <div class="ba-shot" data-zoom="ba-handle-after.jpg" data-zoom-cap="아산 터닝도어 손잡이 · 수리 후">
                 <span class="ba-badge after">수리 후</span>
                 <img src="ba-handle-after.jpg" alt="새 부품으로 교체 완료된 터닝도어 손잡이" />
+                <span class="ba-zoom-hint">🔍 확대</span>
               </div>
             </div>
             <div class="ba-body">
@@ -1053,13 +1164,16 @@
 
           <article class="ba-card">
             <div class="ba-pair">
-              <div class="ba-shot">
+              <div class="ba-arrow" aria-hidden="true">→</div>
+              <div class="ba-shot" data-zoom="ba-door-before.jpg" data-zoom-cap="당진 3연동 중문 · 수리 전">
                 <span class="ba-badge before">수리 전</span>
                 <img src="ba-door-before.jpg" alt="연동 불량 3연동 중문 수리 전" />
+                <span class="ba-zoom-hint">🔍 확대</span>
               </div>
-              <div class="ba-shot">
+              <div class="ba-shot" data-zoom="ba-door-after.jpg" data-zoom-cap="당진 3연동 중문 · 작업 중·후">
                 <span class="ba-badge after">작업 중·후</span>
                 <img src="ba-door-after.jpg" alt="3연동 중문 내부 벨트·레일 정비" />
+                <span class="ba-zoom-hint">🔍 확대</span>
               </div>
             </div>
             <div class="ba-body">
@@ -1190,10 +1304,10 @@
               <span class="service-tag">창호 · 샷시</span>
               <span class="service-call-mini">📞·💬 문의하기</span>
             </div>
-            <h3>샷시문 · 창문 수리</h3>
+            <h3>샷시문 · 창문 · 강화도어</h3>
             <ul>
               <li>거실 미닫이 샷시문 처짐·흔들림 수리</li>
-              <li>노후 알루미늄 샷시문 수평·부속 보수</li>
+              <li>상가·현관 강화도어 힌지(플로어힌지) 수리</li>
               <li>창문 손잡이 및 잠금장치 교체</li>
             </ul>
           </a>
@@ -1417,6 +1531,14 @@
     </div>
   </div>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="닫기">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-cap" id="lightboxCap"></div>
+    </div>
+  </div>
+
   <script>
     (function () {
       var modal = document.getElementById("contactModal");
@@ -1444,6 +1566,29 @@
       modalClose.addEventListener("click", closeModal);
       modal.addEventListener("click", function (e) {
         if (e.target === modal) closeModal();
+      });
+
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightboxImg");
+      var lbCap = document.getElementById("lightboxCap");
+      var lbClose = document.getElementById("lightboxClose");
+
+      document.querySelectorAll("[data-zoom]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var img = el.querySelector("img");
+          lbImg.src = img ? img.src : el.getAttribute("data-zoom");
+          lbCap.textContent = el.getAttribute("data-zoom-cap") || "";
+          lb.classList.add("open");
+        });
+      });
+
+      function closeLb() {
+        lb.classList.remove("open");
+      }
+
+      lbClose.addEventListener("click", closeLb);
+      lb.addEventListener("click", function (e) {
+        if (e.target === lb) closeLb();
       });
     })();
   </script>
